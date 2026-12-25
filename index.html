@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>J.A.R.V.I.S.</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+background:#080d16;
+color:#eaf4ff;
+font-family:Arial,sans-serif;
+}
+header{
+padding:25px;
+text-align:center;
+background:#101c2e;
+border-bottom:1px solid #1d91c9;
+}
+h1{color:#28baff;letter-spacing:4px}
+main{padding:20px;max-width:600px;margin:auto}
+.status{
+color:#45e5a2;
+text-align:center;
+margin:25px 0;
+}
+#chat{
+height:55vh;
+overflow:auto;
+background:#101a29;
+border-radius:15px;
+padding:15px;
+}
+.msg{
+padding:12px;
+margin:10px 0;
+border-radius:10px;
+background:#1b3049;
+line-height:1.5;
+}
+.user{background:#124a68}
+form{display:flex;gap:8px;margin-top:15px}
+input{
+flex:1;
+min-width:0;
+padding:14px;
+border-radius:10px;
+border:1px solid #248bc0;
+background:#101a29;
+color:white;
+}
+button{
+padding:13px;
+border:0;
+border-radius:10px;
+background:#168ac4;
+color:white;
+font-weight:bold;
+}
+</style>
+</head>
+<body>
+<header>
+<h1>J.A.R.V.I.S.</h1>
+<p>ASSISTENTE PESSOAL</p>
+</header>
+<main>
+<div class="status">● SISTEMA INICIADO</div>
+<div id="chat">
+<div class="msg">
+J.A.R.V.I.S.: Olá! Estou pronto para começar. Como posso ajudar você hoje?
+</div>
+</div>
+<form id="form">
+<input id="mensagem" placeholder="Digite sua mensagem..." autocomplete="off">
+<button type="submit">Enviar</button>
+</form>
+</main>
+<script>
+const form=document.getElementById("form");
+const input=document.getElementById("mensagem");
+const chat=document.getElementById("chat");
+
+form.addEventListener("submit",function(e){
+e.preventDefault();
+const texto=input.value.trim();
+if(!texto)return;
+
+const user=document.createElement("div");
+user.className="msg user";
+user.textContent="Você: "+texto;
+chat.appendChild(user);
+
+const resposta=document.createElement("div");
+resposta.className="msg";
+resposta.textContent="J.A.R.V.I.S.: Recebi sua mensagem! Meu cérebro de inteligência artificial ainda precisa ser conectado.";
+chat.appendChild(resposta);
+
+input.value="";
+chat.scrollTop=chat.scrollHeight;
+});
+</script>
+</body>
+</html>
