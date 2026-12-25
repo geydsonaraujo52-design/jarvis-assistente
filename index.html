@@ -3,103 +3,387 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050b18">
 <title>J.A.R.V.I.S.</title>
+
 <style>
-*{box-sizing:border-box}
-body{
-margin:0;
-background:#080d16;
-color:#eaf4ff;
-font-family:Arial,sans-serif;
+* {
+  box-sizing: border-box;
 }
-header{
-padding:25px;
-text-align:center;
-background:#101c2e;
-border-bottom:1px solid #1d91c9;
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at center, #102b49, #050b18 65%);
+  color: #eaf6ff;
+  font-family: Arial, sans-serif;
 }
-h1{color:#28baff;letter-spacing:4px}
-main{padding:20px;max-width:600px;margin:auto}
-.status{
-color:#45e5a2;
-text-align:center;
-margin:25px 0;
+
+header {
+  text-align: center;
+  padding: 22px 12px;
+  border-bottom: 1px solid #174a70;
 }
-#chat{
-height:55vh;
-overflow:auto;
-background:#101a29;
-border-radius:15px;
-padding:15px;
+
+header h1 {
+  color: #42caff;
+  letter-spacing: 7px;
+  font-size: 27px;
+  text-shadow: 0 0 15px #168ac4;
+  margin: 8px;
 }
-.msg{
-padding:12px;
-margin:10px 0;
-border-radius:10px;
-background:#1b3049;
-line-height:1.5;
+
+header p {
+  color: #8cb9d5;
+  font-size: 11px;
+  letter-spacing: 3px;
 }
-.user{background:#124a68}
-form{display:flex;gap:8px;margin-top:15px}
-input{
-flex:1;
-min-width:0;
-padding:14px;
-border-radius:10px;
-border:1px solid #248bc0;
-background:#101a29;
-color:white;
+
+.status {
+  text-align: center;
+  color: #45e5a2;
+  font-size: 12px;
+  margin: 18px;
 }
-button{
-padding:13px;
-border:0;
-border-radius:10px;
-background:#168ac4;
-color:white;
-font-weight:bold;
+
+.core {
+  width: 165px;
+  height: 165px;
+  margin: 25px auto;
+  border-radius: 50%;
+  border: 2px solid #35caff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 20px #168ac4, inset 0 0 25px #168ac4;
+  animation: pulse 3s infinite;
+}
+
+.core span {
+  font-size: 42px;
+  color: #54d9ff;
+  text-shadow: 0 0 20px #35caff;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    box-shadow: 0 0 15px #168ac4, inset 0 0 15px #168ac4;
+  }
+  50% {
+    box-shadow: 0 0 35px #35caff, inset 0 0 30px #168ac4;
+  }
+}
+
+main {
+  max-width: 600px;
+  margin: auto;
+  padding: 15px;
+}
+
+.panel {
+  border: 1px solid #185b83;
+  border-radius: 15px;
+  background: rgba(9, 24, 43, .9);
+  padding: 15px;
+  box-shadow: 0 0 15px #071d33;
+}
+
+.panel h2 {
+  color: #42caff;
+  font-size: 15px;
+  letter-spacing: 2px;
+}
+
+#chat {
+  height: 260px;
+  overflow-y: auto;
+  background: #071322;
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.msg {
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 10px;
+  background: #142c43;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.user {
+  background: #124a68;
+  text-align: right;
+}
+
+.label {
+  color: #54d9ff;
+  font-size: 11px;
+  margin-bottom: 5px;
+}
+
+form {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid #248bc0;
+  background: #101a29;
+  color: white;
+  font-size: 14px;
+}
+
+button {
+  padding: 13px;
+  border: 0;
+  border-radius: 10px;
+  background: #168ac4;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:active {
+  opacity: .7;
+}
+
+.voice {
+  width: 100%;
+  margin-top: 12px;
+  background: #087c91;
+}
+
+.voice.active {
+  background: #b04454;
+}
+
+.commands {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.commands button {
+  background: #102c46;
+  border: 1px solid #185b83;
+}
+
+footer {
+  text-align: center;
+  color: #557b98;
+  font-size: 11px;
+  padding: 20px;
 }
 </style>
 </head>
+
 <body>
+
 <header>
-<h1>J.A.R.V.I.S.</h1>
-<p>ASSISTENTE PESSOAL</p>
+  <h1>J.A.R.V.I.S.</h1>
+  <p>JUST A RATHER VERY INTELLIGENT SYSTEM</p>
 </header>
+
+<div class="status" id="status">
+  ● SISTEMA INICIADO
+</div>
+
+<div class="core">
+  <span>J</span>
+</div>
+
 <main>
-<div class="status">● SISTEMA INICIADO</div>
-<div id="chat">
-<div class="msg">
-J.A.R.V.I.S.: Olá! Estou pronto para começar. Como posso ajudar você hoje?
-</div>
-</div>
-<form id="form">
-<input id="mensagem" placeholder="Digite sua mensagem..." autocomplete="off">
-<button type="submit">Enviar</button>
-</form>
+  <section class="panel">
+    <h2> CENTRAL DE COMUNICAÇÃO</h2>
+
+    <div id="chat">
+      <div class="msg">
+        <div class="label">J.A.R.V.I.S.</div>
+        Olá! Sistema iniciado. Estou pronto para receber seus comandos.
+      </div>
+    </div>
+
+    <form id="form">
+      <input
+        id="mensagem"
+        type="text"
+        placeholder="Digite seu comando..."
+        autocomplete="off"
+      >
+      <button type="submit">ENVIAR</button>
+    </form>
+
+    <button class="voice" id="voice">
+      🎙 FALAR COM JARVIS
+    </button>
+
+    <div class="commands">
+      <button id="time">🕒 HORÁRIO</button>
+      <button id="date">📅 DATA</button>
+      <button id="help">❔ AJUDA</button>
+      <button id="clear">🗑 LIMPAR CHAT</button>
+    </div>
+  </section>
 </main>
+
+<footer>
+  J.A.R.V.I.S. — SISTEMA PESSOAL
+  <br>
+  VERSÃO 1.0
+</footer>
+
 <script>
-const form=document.getElementById("form");
-const input=document.getElementById("mensagem");
-const chat=document.getElementById("chat");
+const form = document.getElementById("form");
+const input = document.getElementById("mensagem");
+const chat = document.getElementById("chat");
+const voice = document.getElementById("voice");
+const statusText = document.getElementById("status");
 
-form.addEventListener("submit",function(e){
-e.preventDefault();
-const texto=input.value.trim();
-if(!texto)return;
+function adicionarMensagem(texto, usuario = false) {
+  const div = document.createElement("div");
+  div.className = usuario ? "msg user" : "msg";
 
-const user=document.createElement("div");
-user.className="msg user";
-user.textContent="Você: "+texto;
-chat.appendChild(user);
+  const label = document.createElement("div");
+  label.className = "label";
+  label.textContent = usuario ? "VOCÊ" : "J.A.R.V.I.S.";
 
-const resposta=document.createElement("div");
-resposta.className="msg";
-resposta.textContent="J.A.R.V.I.S.: Recebi sua mensagem! Meu cérebro de inteligência artificial ainda precisa ser conectado.";
-chat.appendChild(resposta);
+  const conteudo = document.createElement("div");
+  conteudo.textContent = texto;
 
-input.value="";
-chat.scrollTop=chat.scrollHeight;
+  div.appendChild(label);
+  div.appendChild(conteudo);
+  chat.appendChild(div);
+
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function falar(texto) {
+  if (!("speechSynthesis" in window)) return;
+
+  speechSynthesis.cancel();
+
+  const voz = new SpeechSynthesisUtterance(texto);
+  voz.lang = "pt-BR";
+  voz.rate = 1;
+  voz.pitch = 0.9;
+
+  speechSynthesis.speak(voz);
+}
+
+function responder(texto) {
+  const comando = texto.toLowerCase().trim();
+  let resposta;
+
+  if (comando.includes("olá") ||
+      comando.includes("oi")) {
+    resposta = "Olá! Estou funcionando e pronto para ajudar.";
+  }
+  else if (comando.includes("seu nome")) {
+    resposta = "Meu nome é JARVIS, seu assistente virtual.";
+  }
+  else if (comando.includes("horário") ||
+           comando.includes("horas")) {
+    resposta = "Agora são " +
+      new Date().toLocaleTimeString("pt-BR");
+  }
+  else if (comando.includes("data")) {
+    resposta = "Hoje é " +
+      new Date().toLocaleDateString("pt-BR");
+  }
+  else if (comando.includes("ajuda")) {
+    resposta = "Você pode perguntar meu nome, pedir o horário ou a data. Minha inteligência artificial avançada será conectada na próxima etapa.";
+  }
+  else {
+    resposta = "Recebi seu comando. Minha conexão com a inteligência artificial avançada ainda será configurada.";
+  }
+
+  adicionarMensagem(resposta);
+  falar(resposta);
+}
+
+form.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const texto = input.value.trim();
+  if (!texto) return;
+
+  adicionarMensagem(texto, true);
+  input.value = "";
+
+  responder(texto);
 });
+
+document.getElementById("time").onclick = () => {
+  adicionarMensagem("Qual é o horário?", true);
+  responder("horário");
+};
+
+document.getElementById("date").onclick = () => {
+  adicionarMensagem("Qual é a data?", true);
+  responder("data");
+};
+
+document.getElementById("help").onclick = () => {
+  adicionarMensagem("Ajuda", true);
+  responder("ajuda");
+};
+
+document.getElementById("clear").onclick = () => {
+  chat.innerHTML = "";
+  adicionarMensagem("Conversa limpa. Estou pronto para novos comandos.");
+};
+
+const Recognition =
+  window.SpeechRecognition ||
+  window.webkitSpeechRecognition;
+
+let reconhecimento = null;
+
+if (Recognition) {
+  reconhecimento = new Recognition();
+  reconhecimento.lang = "pt-BR";
+  reconhecimento.continuous = false;
+  reconhecimento.interimResults = false;
+
+  reconhecimento.onstart = () => {
+    statusText.textContent = "● ESCUTANDO...";
+    voice.classList.add("active");
+  };
+
+  reconhecimento.onresult = (event) => {
+    const texto = event.results[0][0].transcript;
+    adicionarMensagem(texto, true);
+    responder(texto);
+  };
+
+  reconhecimento.onerror = () => {
+    statusText.textContent = "● ERRO NO MICROFONE";
+  };
+
+  reconhecimento.onend = () => {
+    statusText.textContent = "● SISTEMA INICIADO";
+    voice.classList.remove("active");
+  };
+
+  voice.onclick = () => {
+    reconhecimento.start();
+  };
+
+} else {
+  voice.onclick = () => {
+    adicionarMensagem(
+      "Seu navegador não oferece reconhecimento de voz compatível. Tente pelo Chrome."
+    );
+  };
+}
 </script>
+
 </body>
 </html>
